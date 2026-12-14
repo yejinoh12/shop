@@ -1,0 +1,71 @@
+<!doctype html>
+<html lang="ko">
+  <head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="description" content="일상에 바람을 더하는 작은 물건들, 바람상점">
+    <title>바람상점</title>
+    <link rel="stylesheet" href="style.css">
+    <script type="module" src="app.js"></script>
+  </head>
+  <body>
+    <header class="site-header">
+      <a class="brand" href="#" aria-label="바람상점 홈">바람상점</a>
+      <nav aria-label="주요 메뉴">
+        <a href="#products">상품</a>
+        <a href="#about">이야기</a>
+      </nav>
+    </header>
+
+    <main>
+      <section class="hero" aria-label="바람상점 소개">
+        <div class="hero-copy">
+          <p class="eyebrow">A LITTLE BREEZE FOR EVERYDAY</p>
+          <h1>바람상점</h1>
+          <p class="hero-description">매일의 순간에 작은 기분 전환을 더해 줄 물건을 만나 보세요.</p>
+          <a class="button" href="#products">상품 구경하기 <span aria-hidden="true">↓</span></a>
+        </div>
+        <div class="hero-art" aria-hidden="true">
+          <span class="sun"></span>
+          <span class="hill hill-back"></span>
+          <span class="hill hill-front"></span>
+          <span class="flower">✿</span>
+        </div>
+      </section>
+
+      <section class="products-section" id="products" aria-labelledby="products-title">
+        <div class="section-heading">
+          <div>
+            <p class="eyebrow">GOOD THINGS, GENTLY MADE</p>
+            <h2 id="products-title">오늘의 작은 발견</h2>
+          </div>
+          <p>곁에 두고 오래 쓰고 싶은 것들</p>
+        </div>
+        <div class="product-grid" id="product-list" aria-live="polite">
+          <p class="loading-message">상품을 불러오고 있어요...</p>
+        </div>
+        <template id="product-card-template">
+          <article class="product-card">
+            <img class="product-photo" alt="">
+            <div class="product-info">
+              <p class="product-id"></p>
+              <h3></h3>
+              <p class="product-price"></p>
+            </div>
+          </article>
+        </template>
+      </section>
+
+      <section class="about-section" id="about">
+        <p class="eyebrow">A NOTE FROM THE SHOP</p>
+        <h2>평범한 하루에<br>기분 좋은 바람 한 줌</h2>
+        <p>바람상점은 소소한 일상을 다정하게 채워 주는 물건을 소개합니다.</p>
+      </section>
+    </main>
+
+    <footer class="site-footer">
+      <a class="brand" href="#">바람상점</a>
+      <p>천천히, 기분 좋게.</p>
+    </footer>
+  </body>
+</html>
