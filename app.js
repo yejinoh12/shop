@@ -1,10 +1,5 @@
 const productList = document.querySelector("#product-list");
 const productCardTemplate = document.querySelector("#product-card-template");
-const productImages = {
-  P01: "./images/mug.png",
-  P02: "./images/pouch.png",
-  P03: "./images/note.png",
-};
 
 try {
   const response = await fetch("./products.json");
@@ -19,13 +14,12 @@ try {
 
   const cards = products.map((product) => {
     const card = productCardTemplate.content.cloneNode(true);
-    const imagePath = productImages[product.id];
-    if (!imagePath) {
+    if (!product.image) {
       throw new Error(`상품 이미지가 없습니다: ${product.id}`);
     }
 
     const image = card.querySelector(".product-photo");
-    image.src = imagePath;
+    image.src = `./${product.image}`;
     image.alt = `${product.name} 상품 사진`;
 
     const id = card.querySelector(".product-id");
