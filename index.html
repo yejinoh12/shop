@@ -33,27 +33,15 @@
         </div>
       </section>
 
-      <section class="products-section" id="products" aria-labelledby="products-title">
+      <section class="products-section" aria-labelledby="products-title">
         <div class="section-heading">
           <div>
             <p class="eyebrow">GOOD THINGS, GENTLY MADE</p>
             <h2 id="products-title">오늘의 작은 발견</h2>
           </div>
-          <p>곁에 두고 오래 쓰고 싶은 것들</p>
         </div>
-        <div class="product-grid" id="product-list" aria-live="polite">
-          <p class="loading-message">상품을 불러오고 있어요...</p>
-        </div>
-        <template id="product-card-template">
-          <article class="product-card">
-            <img class="product-photo" alt="">
-            <div class="product-info">
-              <p class="product-id"></p>
-              <h3></h3>
-              <p class="product-price"></p>
-            </div>
-          </article>
-        </template>
+        <p id="message" role="status"></p>
+        <ul id="products" class="products"></ul>
       </section>
 
       <section class="about-section" id="about">
@@ -65,7 +53,6 @@
 
     <footer class="site-footer">
       <a class="brand" href="#">바람상점</a>
-      <p>천천히, 기분 좋게.</p>
     </footer>
   </body>
 </html>
