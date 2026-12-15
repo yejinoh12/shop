@@ -1,9 +1,81 @@
 import { filterProducts } from "./search.js";
+import { addItem, removeItem, setQuantity } from "./cart.js";
 
 const productList = document.querySelector("#products");
 const message = document.querySelector("#message");
 const searchInput = document.querySelector("#search");
 const resetButton = document.querySelector("#reset");
+const cartList = document.querySelector("#cart");
+const summary = document.querySelector("#summary");
+const state = { cart: [] };
+let products = [];
+
+function renderCart() {
+  const rows = state.cart.map((item) => {
+    const product = products.find((candidate) => candidate.id === item.productId);
+    const name = product.name;
+    const row = document.createElement("li");
+    row.className = "cart-item";
+    const productInfo = document.createElement("div");
+    productInfo.className = "cart-item-info";
+    const productName = document.createElement("span");
+    productName.className = "cart-product-name";
+    productName.textContent = name;
+    const productPrice = document.createElement("span");
+    productPrice.className = "cart-product-price";
+    productPrice.textContent = `${product.price.toLocaleString("ko-KR")}원`;
+    productInfo.append(productName, productPrice);
+
+    const actions = document.createElement("div");
+    actions.className = "cart-item-actions";
+    const quantityLabel = document.createElement("label");
+    quantityLabel.className = "cart-quantity-label";
+    quantityLabel.textContent = "수량";
+    const quantityInput = document.createElement("input");
+    quantityInput.className = "cart-quantity-input";
+    quantityInput.type = "number";
+    quantityInput.min = "1";
+    quantityInput.max = "99";
+    quantityInput.step = "1";
+    quantityInput.value = String(item.quantity);
+    quantityLabel.append(quantityInput);
+    quantityInput.addEventListener("change", () => {
+      update(() => setQuantity(state.cart, item.productId, Number(quantityInput.value)));
+    });
+
+    const removeButton = document.createElement("button");
+    removeButton.className = "cart-remove-button";
+    removeButton.type = "button";
+    removeButton.textContent = "삭제";
+    removeButton.addEventListener("click", () => {
+      update(() => removeItem(state.cart, item.productId));
+    });
+
+    actions.append(quantityLabel, removeButton);
+    row.append(productInfo, actions);
+    return row;
+  });
+
+  cartList.replaceChildren(...rows);
+  summary.textContent =
+    state.cart.length === 0 ? "장바구니가 비어 있습니다." : "";
+}
+
+function update(change) {
+  try {
+    state.cart = change();
+  } catch (error) {
+    message.textContent =
+      `${error.message} (1~99 사이의 정수만 입력할 수 있습니다)`;
+    renderCart();
+    return;
+  }
+
+  message.textContent = "";
+  renderCart();
+}
+
+renderCart();
 
 function renderProducts(products) {
   const cards = products.map((product) => {
@@ -37,6 +109,9 @@ function renderProducts(products) {
     const button = document.createElement("button");
     button.type = "button";
     button.textContent = `${name.textContent} 담기`;
+    button.addEventListener("click", () => {
+      update(() => addItem(state.cart, product.id, 1));
+    });
 
     info.append(id, name, price, button);
     card.append(info);
@@ -53,15 +128,16 @@ try {
     message.textContent =
       `상품 데이터를 불러오지 못했습니다. (HTTP ${response.status})`;
   } else {
-    const products = await response.json();
-    if (!Array.isArray(products)) {
+    const productData = await response.json();
+    if (!Array.isArray(productData)) {
       message.textContent = "상품 데이터 형식이 올바르지 않습니다.";
     } else {
       const isValidProduct = (product) =>
         product &&
         Number.isInteger(product.price) &&
         product.price >= 0;
-      const validProducts = products.filter(isValidProduct);
+      const validProducts = productData.filter(isValidProduct);
+      products = validProducts;
 
       const showSearchResults = () => {
         const matchingProducts = filterProducts(products, searchInput.value)
