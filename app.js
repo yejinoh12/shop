@@ -5,6 +5,7 @@ import {
   setQuantity,
   summarize,
 } from "./cart.js";
+import { loadCart, saveCart } from "./storage.js";
 
 const productList = document.querySelector("#products");
 const message = document.querySelector("#message");
@@ -79,6 +80,7 @@ function update(change) {
     return;
   }
 
+  saveCart(localStorage, state.cart);
   message.textContent = "";
   renderCart();
 }
@@ -146,6 +148,8 @@ try {
         product.price >= 0;
       const validProducts = productData.filter(isValidProduct);
       products = validProducts;
+      const restoredCart = loadCart(localStorage, products);
+      state.cart = restoredCart.cart;
 
       const showSearchResults = () => {
         const matchingProducts = filterProducts(products, searchInput.value)
@@ -170,6 +174,11 @@ try {
       } else {
         renderProducts(validProducts);
       }
+
+      if (restoredCart.warning) {
+        message.textContent = restoredCart.warning;
+      }
+      renderCart();
     }
   }
 } catch (error) {
