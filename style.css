@@ -32,9 +32,9 @@ body {
   zoom: 1.05;
   background: radial-gradient(
     ellipse at 50% 50%,
-    #cfe7ff 0%,
-    #e8f3ff 42%,
-    #fff 100%
+    #a8d3ff 0%,
+    #d0e7ff 42%,
+    #fff 76%
   );
 }
 
@@ -89,6 +89,8 @@ a {
 }
 
 .hero {
+  position: relative;
+  isolation: isolate;
   display: grid;
   grid-template-columns: minmax(0, 4fr) minmax(0, 6fr);
   align-items: center;
@@ -98,6 +100,42 @@ a {
   min-height: calc(100svh - 74px);
   margin: 0 auto;
   padding: 140px max(6vw, calc((100vw - 1120px) / 2)) 70px;
+}
+
+.hero::before {
+  position: absolute;
+  z-index: -1;
+  inset: 0;
+  background: radial-gradient(
+    ellipse at 50% 50%,
+    #a8d3ff 0%,
+    #d0e7ff 42%,
+    transparent 76%
+  );
+  background-size: 150% 150%;
+  background-position: 28% 32%;
+  animation: gradient-wave 3s ease-in-out infinite;
+  content: "";
+  pointer-events: none;
+}
+
+@keyframes gradient-wave {
+  0%,
+  100% {
+    background-position: 28% 32%;
+  }
+
+  25% {
+    background-position: 60% 28%;
+  }
+
+  50% {
+    background-position: 72% 68%;
+  }
+
+  75% {
+    background-position: 38% 72%;
+  }
 }
 
 .hero-copy {
@@ -277,7 +315,7 @@ a {
 
 .products-section {
   padding: 80px max(6vw, calc((100vw - 1200px) / 2)) 95px;
-  background: transparent;
+  background: #fff;
 }
 
 .scroll-reveal {
@@ -387,7 +425,7 @@ a {
   position: relative;
   overflow: hidden;
   min-width: 0;
-  border: none;
+  border: 1px solid rgb(0 0 0 / 22%);
   border-radius: 0;
   background: var(--card-surface);
   transition: transform 160ms ease;
@@ -998,6 +1036,10 @@ a {
 }
 
 @media (prefers-reduced-motion: reduce) {
+  .hero::before {
+    animation: none;
+  }
+
   .scroll-reveal {
     opacity: 1;
     transform: none;
