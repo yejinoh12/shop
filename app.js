@@ -5,6 +5,7 @@ import {
   setQuantity,
   summarize,
 } from "./cart.js";
+import { summarizeReviews } from "./reviews.js";
 import { loadCart, saveCart } from "./storage.js";
 
 const productList = document.querySelector("#products");
@@ -14,8 +15,21 @@ const searchInput = document.querySelector("#search");
 const resetButton = document.querySelector("#reset");
 const cartList = document.querySelector("#cart");
 const summary = document.querySelector("#summary");
+const cartToggle = document.querySelector("#cart-toggle");
+const cartDialog = document.querySelector("#cart-dialog");
+const cartDialogClose = document.querySelector("#cart-dialog-close");
+const cartFeedback = document.querySelector("#cart-feedback");
+const cartFeedbackMessage = document.querySelector("#cart-feedback-message");
+const cartFeedbackGo = document.querySelector("#cart-feedback-go");
+const cartFeedbackClose = document.querySelector("#cart-feedback-close");
+const reviewDialog = document.querySelector("#review-dialog");
+const reviewDialogTitle = document.querySelector("#review-dialog-title");
+const reviewDialogSummary = document.querySelector("#review-dialog-summary");
+const reviewDialogList = document.querySelector("#review-dialog-list");
+const reviewDialogClose = document.querySelector("#review-dialog-close");
 const state = { cart: [] };
 let products = [];
+let reviews = [];
 
 function renderCart() {
   const rows = state.cart.map((item) => {
@@ -63,13 +77,95 @@ function renderCart() {
     return row;
   });
 
+  if (rows.length === 0) {
+    const emptyMessage = document.createElement("li");
+    emptyMessage.className = "cart-empty";
+    emptyMessage.textContent = "장바구니가 비어 있어요.";
+    rows.push(emptyMessage);
+  }
+
   cartList.replaceChildren(...rows);
   const { subtotal, shipping, payable } = summarize(state.cart, products);
+  const itemCount = state.cart.reduce((total, item) => total + item.quantity, 0);
+  const formattedPayable = `${payable.toLocaleString("ko-KR")}원`;
+  cartToggle.textContent = `장바구니(${itemCount})`;
+  cartToggle.setAttribute(
+    "aria-label",
+    `장바구니 열기, 상품 ${itemCount}개`,
+  );
   summary.textContent =
-    `소계 ${subtotal.toLocaleString("ko-KR")}원 · ` +
-    `배송비 ${shipping.toLocaleString("ko-KR")}원 · ` +
-    `합계 ${payable.toLocaleString("ko-KR")}원`;
+    state.cart.length === 0
+      ? ""
+      : `소계 ${subtotal.toLocaleString("ko-KR")}원 · ` +
+        `배송비 ${shipping.toLocaleString("ko-KR")}원 · ` +
+        `합계 ${formattedPayable}`;
 }
+
+function openReviewDialog(product, reviewStats) {
+  const productReviews = reviews
+    .filter((review) => review.productId === product.id)
+    .slice()
+    .sort((first, second) =>
+      second.createdAt.localeCompare(first.createdAt),
+    );
+
+  reviewDialogTitle.textContent = "후기";
+  reviewDialogSummary.textContent =
+    reviewStats.averageRating === null
+      ? `평점 없음 · 후기 ${reviewStats.reviewCount}건`
+      : `평균 ${reviewStats.averageRating.toFixed(1)}점 · 후기 ${reviewStats.reviewCount}건`;
+
+  const reviewItems = productReviews.map((review) => {
+    const item = document.createElement("li");
+    item.className = "review-dialog-item";
+
+    const metadata = document.createElement("p");
+    metadata.className = "review-dialog-meta";
+    metadata.textContent = `평점 ${review.rating.toFixed(1)}점 · ${review.createdAt}`;
+
+    const comment = document.createElement("p");
+    comment.className = "review-dialog-comment";
+    comment.textContent = review.comment;
+
+    item.append(metadata, comment);
+    return item;
+  });
+
+  if (reviewItems.length === 0) {
+    const emptyMessage = document.createElement("li");
+    emptyMessage.className = "review-dialog-empty";
+    emptyMessage.textContent = "아직 등록된 후기가 없습니다.";
+    reviewItems.push(emptyMessage);
+  }
+
+  reviewDialogList.replaceChildren(...reviewItems);
+  reviewDialog.showModal();
+}
+
+reviewDialogClose.addEventListener("click", () => reviewDialog.close());
+reviewDialog.addEventListener("click", (event) => {
+  if (event.target === reviewDialog) {
+    reviewDialog.close();
+  }
+});
+
+cartToggle.addEventListener("click", () => {
+  cartFeedback.hidden = true;
+  cartDialog.showModal();
+});
+cartDialogClose.addEventListener("click", () => cartDialog.close());
+cartDialog.addEventListener("click", (event) => {
+  if (event.target === cartDialog) {
+    cartDialog.close();
+  }
+});
+cartFeedbackGo.addEventListener("click", () => {
+  cartFeedback.hidden = true;
+  cartDialog.showModal();
+});
+cartFeedbackClose.addEventListener("click", () => {
+  cartFeedback.hidden = true;
+});
 
 function update(change) {
   try {
@@ -78,12 +174,13 @@ function update(change) {
     message.textContent =
       `${error.message} (1~99 사이의 정수만 입력할 수 있습니다)`;
     renderCart();
-    return;
+    return false;
   }
 
   saveCart(localStorage, state.cart);
   message.textContent = "";
   renderCart();
+  return true;
 }
 
 renderCart();
@@ -99,7 +196,15 @@ function renderProducts(products) {
       image.className = "product-photo";
       image.src = `./${product.image}`;
       image.alt = `${typeof product.name === "string" ? product.name : ""} 상품 사진`;
-      card.append(image);
+      if (product.name === "휴대폰 거치대") {
+        const photoFrame = document.createElement("div");
+        photoFrame.className = "product-photo-frame";
+        image.classList.add("product-photo--stand");
+        photoFrame.append(image);
+        card.append(photoFrame);
+      } else {
+        card.append(image);
+      }
     }
 
     const info = document.createElement("div");
@@ -113,18 +218,69 @@ function renderProducts(products) {
     name.textContent =
       typeof product.name === "string" ? product.name : "";
 
+    const reviewStats = summarizeReviews(reviews, product.id);
+    const reviewSummary = document.createElement("button");
+    reviewSummary.className = "product-review-summary";
+    reviewSummary.type = "button";
+    const stars = document.createElement("span");
+    stars.className = "product-review-stars";
+    stars.setAttribute("aria-hidden", "true");
+
+    for (let index = 0; index < 5; index += 1) {
+      const star = document.createElement("span");
+      const fill = reviewStats.starRating - index;
+      star.className = "product-review-star";
+      star.textContent = "★";
+      star.classList.add(
+        fill >= 1 ? "is-full" : fill >= 0.5 ? "is-half" : "is-empty",
+      );
+      stars.append(star);
+    }
+
+    const average = document.createElement("span");
+    average.className = "product-review-average";
+    average.textContent =
+      reviewStats.averageRating === null
+        ? "평점 없음"
+        : reviewStats.averageRating.toFixed(1);
+
+    const reviewCount = document.createElement("span");
+    reviewCount.className = "product-review-count";
+    reviewCount.textContent = `(${reviewStats.reviewCount})`;
+    reviewSummary.append(stars, average, reviewCount);
+    const productName =
+      typeof product.name === "string" ? product.name : "상품";
+    const ratingLabel =
+      reviewStats.averageRating === null
+        ? "평점 없음"
+        : `평점 ${reviewStats.averageRating.toFixed(1)}점`;
+    reviewSummary.setAttribute(
+      "aria-label",
+      `${productName} 리뷰 자세히 보기, ${ratingLabel}, 후기 ${reviewStats.reviewCount}건`,
+    );
+    reviewSummary.addEventListener("click", () =>
+      openReviewDialog(product, reviewStats),
+    );
+
     const price = document.createElement("p");
     price.className = "product-price";
     price.textContent = `${product.price.toLocaleString("ko-KR")}원`;
 
     const button = document.createElement("button");
     button.type = "button";
-    button.textContent = `${name.textContent} 담기`;
+    button.textContent = "장바구니 담기";
     button.addEventListener("click", () => {
-      update(() => addItem(state.cart, product.id, 1));
+      if (update(() => addItem(state.cart, product.id, 1))) {
+        cartFeedbackMessage.textContent = "상품을 장바구니에 담았어요.";
+        cartFeedback.hidden = false;
+      }
     });
 
-    info.append(id, name, price, button);
+    const purchaseRow = document.createElement("div");
+    purchaseRow.className = "product-purchase-row";
+    purchaseRow.append(price, button);
+
+    info.append(id, name, reviewSummary, purchaseRow);
     card.append(info);
     item.append(card);
     return item;
@@ -137,53 +293,82 @@ function renderProducts(products) {
 try {
   const response = await fetch("./products.json");
   if (!response.ok) {
-    message.textContent =
-      `상품 데이터를 불러오지 못했습니다. (HTTP ${response.status})`;
-  } else {
-    const productData = await response.json();
-    if (!Array.isArray(productData)) {
-      message.textContent = "상품 데이터 형식이 올바르지 않습니다.";
-    } else {
-      const isValidProduct = (product) =>
-        product &&
-        Number.isInteger(product.price) &&
-        product.price >= 0;
-      const validProducts = productData.filter(isValidProduct);
-      products = validProducts;
-      const restoredCart = loadCart(localStorage, products);
-      state.cart = restoredCart.cart;
-
-      const showSearchResults = () => {
-        const matchingProducts = filterProducts(products, searchInput.value)
-          .filter(isValidProduct);
-        renderProducts(matchingProducts);
-        message.textContent =
-          matchingProducts.length === 0
-            ? "검색 결과가 없습니다. 검색 초기화를 누르면 전체 상품이 보입니다."
-            : "";
-      };
-
-      searchInput.addEventListener("input", showSearchResults);
-      resetButton.addEventListener("click", () => {
-        searchInput.value = "";
-        message.textContent =
-          validProducts.length === 0 ? "등록된 상품이 없습니다." : "";
-        renderProducts(validProducts);
-      });
-
-      if (validProducts.length === 0) {
-        message.textContent = "등록된 상품이 없습니다.";
-      } else {
-        renderProducts(validProducts);
-      }
-
-      if (restoredCart.warning) {
-        message.textContent = restoredCart.warning;
-      }
-      renderCart();
-    }
+    throw new Error(
+      `상품 데이터를 불러오지 못했습니다. (HTTP ${response.status})`,
+    );
   }
+
+  const productData = await response.json();
+  if (!Array.isArray(productData)) {
+    throw new Error("상품 데이터 형식이 올바르지 않습니다.");
+  }
+
+  const isValidProduct = (product) =>
+    product &&
+    Number.isInteger(product.price) &&
+    product.price >= 0;
+  const validProducts = productData.filter(isValidProduct);
+  products = validProducts;
+
+  const reviewsResponse = await fetch("./reviews.json");
+  if (!reviewsResponse.ok) {
+    throw new Error(
+      `후기 데이터를 불러오지 못했습니다. (HTTP ${reviewsResponse.status})`,
+    );
+  }
+
+  const reviewsData = await reviewsResponse.json();
+  const isValidReview = (review) =>
+    review &&
+    typeof review.id === "string" &&
+    products.some((product) => product.id === review.productId) &&
+    typeof review.rating === "number" &&
+    Number.isInteger(review.rating * 2) &&
+    review.rating >= 0.5 &&
+    review.rating <= 5 &&
+    typeof review.comment === "string" &&
+    typeof review.createdAt === "string";
+
+  if (!Array.isArray(reviewsData) || !reviewsData.every(isValidReview)) {
+    throw new Error("후기 데이터 형식이 올바르지 않습니다.");
+  }
+  reviews = reviewsData;
+
+  const restoredCart = loadCart(localStorage, products);
+  state.cart = restoredCart.cart;
+
+  const showSearchResults = () => {
+    const matchingProducts = filterProducts(products, searchInput.value)
+      .filter(isValidProduct);
+    renderProducts(matchingProducts);
+    message.textContent =
+      matchingProducts.length === 0
+        ? "검색 결과가 없습니다. 검색 초기화를 누르면 전체 상품이 보입니다."
+        : "";
+  };
+
+  searchInput.addEventListener("input", showSearchResults);
+  resetButton.addEventListener("click", () => {
+    searchInput.value = "";
+    message.textContent =
+      validProducts.length === 0 ? "등록된 상품이 없습니다." : "";
+    renderProducts(validProducts);
+  });
+
+  if (validProducts.length === 0) {
+    message.textContent = "등록된 상품이 없습니다.";
+  } else {
+    renderProducts(validProducts);
+  }
+
+  if (restoredCart.warning) {
+    message.textContent = restoredCart.warning;
+  }
+  renderCart();
 } catch (error) {
   console.error(error);
-  message.textContent = "상품 데이터를 불러오지 못했습니다.";
+  message.textContent =
+    error instanceof Error
+      ? error.message
+      : "상품 또는 후기 데이터를 불러오지 못했습니다.";
 }

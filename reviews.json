@@ -1,0 +1,212 @@
+[
+  {
+    "id": "R001",
+    "productId": "P01",
+    "rating": 5,
+    "comment": "손에 잡히는 느낌이 좋아요.",
+    "createdAt": "2026-12-01"
+  },
+  {
+    "id": "R002",
+    "productId": "P01",
+    "rating": 4.5,
+    "comment": "사진과 같은 색감이에요.",
+    "createdAt": "2026-12-02"
+  },
+  {
+    "id": "R003",
+    "productId": "P01",
+    "rating": 4,
+    "comment": "매일 아침 자주 사용해요.",
+    "createdAt": "2026-12-03"
+  },
+  {
+    "id": "R004",
+    "productId": "P01",
+    "rating": 5,
+    "comment": "세척하기 편합니다.",
+    "createdAt": "2026-12-04"
+  },
+  {
+    "id": "R005",
+    "productId": "P01",
+    "rating": 4.5,
+    "comment": "책상 위에 두기 좋아요.",
+    "createdAt": "2026-12-05"
+  },
+  {
+    "id": "R006",
+    "productId": "P01",
+    "rating": 4,
+    "comment": "크기가 적당합니다.",
+    "createdAt": "2026-12-06"
+  },
+  {
+    "id": "R007",
+    "productId": "P01",
+    "rating": 5,
+    "comment": "선물용으로도 만족스러워요.",
+    "createdAt": "2026-12-07"
+  },
+  {
+    "id": "R008",
+    "productId": "P01",
+    "rating": 4.5,
+    "comment": "손잡이가 편합니다.",
+    "createdAt": "2026-12-08"
+  },
+  {
+    "id": "R009",
+    "productId": "P01",
+    "rating": 5,
+    "comment": "생각보다 튼튼해요.",
+    "createdAt": "2026-12-09"
+  },
+  {
+    "id": "R010",
+    "productId": "P01",
+    "rating": 4,
+    "comment": "디자인이 깔끔합니다.",
+    "createdAt": "2026-12-10"
+  },
+  {
+    "id": "R011",
+    "productId": "P02",
+    "rating": 4,
+    "comment": "작은 물건을 넣기 좋아요.",
+    "createdAt": "2026-12-01"
+  },
+  {
+    "id": "R012",
+    "productId": "P02",
+    "rating": 4,
+    "comment": "지퍼가 부드럽습니다.",
+    "createdAt": "2026-12-02"
+  },
+  {
+    "id": "R013",
+    "productId": "P02",
+    "rating": 4.5,
+    "comment": "가방 안에서 찾기 쉬워요.",
+    "createdAt": "2026-12-03"
+  },
+  {
+    "id": "R014",
+    "productId": "P02",
+    "rating": 4,
+    "comment": "가볍고 실용적이에요.",
+    "createdAt": "2026-12-04"
+  },
+  {
+    "id": "R015",
+    "productId": "P02",
+    "rating": 4.5,
+    "comment": "수납 공간이 적당합니다.",
+    "createdAt": "2026-12-05"
+  },
+  {
+    "id": "R016",
+    "productId": "P02",
+    "rating": 4,
+    "comment": "색이 차분해서 좋아요.",
+    "createdAt": "2026-12-06"
+  },
+  {
+    "id": "R017",
+    "productId": "P02",
+    "rating": 5,
+    "comment": "마감이 깔끔합니다.",
+    "createdAt": "2026-12-07"
+  },
+  {
+    "id": "R018",
+    "productId": "P02",
+    "rating": 4,
+    "comment": "여행용으로 쓰기 좋아요.",
+    "createdAt": "2026-12-08"
+  },
+  {
+    "id": "R019",
+    "productId": "P02",
+    "rating": 4.5,
+    "comment": "크기가 알맞습니다.",
+    "createdAt": "2026-12-09"
+  },
+  {
+    "id": "R020",
+    "productId": "P02",
+    "rating": 3.5,
+    "comment": "조금 더 컸으면 좋겠어요.",
+    "createdAt": "2026-12-10"
+  },
+  {
+    "id": "R021",
+    "productId": "P03",
+    "rating": 5,
+    "comment": "종이가 부드럽고 필기하기 좋아요.",
+    "createdAt": "2026-12-01"
+  },
+  {
+    "id": "R022",
+    "productId": "P03",
+    "rating": 5,
+    "comment": "표지가 단단합니다.",
+    "createdAt": "2026-12-02"
+  },
+  {
+    "id": "R023",
+    "productId": "P03",
+    "rating": 4.5,
+    "comment": "줄 간격이 적당합니다.",
+    "createdAt": "2026-12-03"
+  },
+  {
+    "id": "R024",
+    "productId": "P03",
+    "rating": 5,
+    "comment": "휴대하기 편합니다.",
+    "createdAt": "2026-12-04"
+  },
+  {
+    "id": "R025",
+    "productId": "P03",
+    "rating": 4.5,
+    "comment": "종이가 비치지 않아 좋아요.",
+    "createdAt": "2026-12-05"
+  },
+  {
+    "id": "R026",
+    "productId": "P03",
+    "rating": 5,
+    "comment": "깔끔한 디자인이에요.",
+    "createdAt": "2026-12-06"
+  },
+  {
+    "id": "R027",
+    "productId": "P03",
+    "rating": 5,
+    "comment": "선물로 잘 썼어요.",
+    "createdAt": "2026-12-07"
+  },
+  {
+    "id": "R028",
+    "productId": "P03",
+    "rating": 4.5,
+    "comment": "메모용으로 유용합니다.",
+    "createdAt": "2026-12-08"
+  },
+  {
+    "id": "R029",
+    "productId": "P03",
+    "rating": 5,
+    "comment": "제본이 탄탄합니다.",
+    "createdAt": "2026-12-09"
+  },
+  {
+    "id": "R030",
+    "productId": "P03",
+    "rating": 4.5,
+    "comment": "크기가 적당합니다.",
+    "createdAt": "2026-12-10"
+  }
+]

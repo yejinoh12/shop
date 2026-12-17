@@ -1,5 +1,7 @@
 [
   { "id": "P01", "name": "머그컵", "price": 12000, "image": "images/mug.png" },
   { "id": "P02", "name": "파우치", "price": 18000, "image": "images/pouch.png" },
-  { "id": "P03", "name": "노트", "price": 5000, "image": "images/note.png" }
+  { "id": "P03", "name": "노트", "price": 5000, "image": "images/note.png" },
+  { "id": "P04", "name": "휴대폰 거치대", "price": 11000, "image": "images/stand.png" },
+  { "id": "P05", "name": "만년필", "price": 9000, "image": "images/pen.png" }
 ]
