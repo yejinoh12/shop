@@ -31,11 +31,11 @@ body {
   margin: 0;
   zoom: 1.05;
   background: radial-gradient(
-    ellipse at 50% 30%,
+    ellipse at 50% 50%,
     #cfe7ff 0%,
     #e8f3ff 42%,
-    #fff 78%
-  ) fixed;
+    #fff 100%
+  );
 }
 
 a {
