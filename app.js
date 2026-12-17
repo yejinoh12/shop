@@ -27,9 +27,74 @@ const reviewDialogTitle = document.querySelector("#review-dialog-title");
 const reviewDialogSummary = document.querySelector("#review-dialog-summary");
 const reviewDialogList = document.querySelector("#review-dialog-list");
 const reviewDialogClose = document.querySelector("#review-dialog-close");
+const heroImage = document.querySelector("#hero-image");
+const heroCarouselPrevious = document.querySelector("#hero-carousel-previous");
+const heroCarouselNext = document.querySelector("#hero-carousel-next");
+const heroCarouselStatus = document.querySelector("#hero-carousel-status");
 const state = { cart: [] };
 let products = [];
 let reviews = [];
+
+const scrollRevealObserver =
+  !window.matchMedia("(prefers-reduced-motion: reduce)").matches &&
+  "IntersectionObserver" in window
+    ? new IntersectionObserver(
+        (entries, observer) => {
+          for (const entry of entries) {
+            if (entry.isIntersecting) {
+              entry.target.classList.add("is-visible");
+              observer.unobserve(entry.target);
+            }
+          }
+        },
+        { threshold: 0.12, rootMargin: "0px 0px -32px 0px" },
+      )
+    : null;
+
+function revealOnScroll(element, delay = 0) {
+  if (!element || !scrollRevealObserver) return;
+  element.classList.add("scroll-reveal");
+  element.style.setProperty("--scroll-reveal-delay", `${delay}ms`);
+  scrollRevealObserver.observe(element);
+}
+
+revealOnScroll(document.querySelector(".products-section"));
+revealOnScroll(document.querySelector(".about-section"));
+
+function initializeHeroCarousel(availableProducts) {
+  const featuredProductIds = new Set(["P01", "P02", "P03"]);
+  const slides = [
+    { src: heroImage.getAttribute("src"), alt: heroImage.alt },
+    ...availableProducts
+      .filter(
+        (product) =>
+          featuredProductIds.has(product.id) &&
+          typeof product.image === "string" &&
+          product.image,
+      )
+      .map((product) => ({
+        src: `./${product.image}`,
+        alt: `${product.name} 상품 사진`,
+      })),
+  ];
+  let currentIndex = 0;
+
+  const showSlide = (index) => {
+    currentIndex = (index + slides.length) % slides.length;
+    heroImage.classList.toggle("hero-image--product", currentIndex > 0);
+    heroImage.src = slides[currentIndex].src;
+    heroImage.alt = slides[currentIndex].alt;
+    heroCarouselStatus.textContent = `${currentIndex + 1} / ${slides.length}`;
+  };
+
+  heroCarouselPrevious.addEventListener("click", () =>
+    showSlide(currentIndex - 1),
+  );
+  heroCarouselNext.addEventListener("click", () =>
+    showSlide(currentIndex + 1),
+  );
+  showSlide(currentIndex);
+}
 
 function renderCart() {
   const rows = state.cart.map((item) => {
@@ -309,6 +374,7 @@ try {
     product.price >= 0;
   const validProducts = productData.filter(isValidProduct);
   products = validProducts;
+  initializeHeroCarousel(validProducts);
 
   const reviewsResponse = await fetch("./reviews.json");
   if (!reviewsResponse.ok) {

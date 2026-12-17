@@ -33,8 +33,15 @@
           <p class="hero-description">매일의 순간에 작은 기분 전환을 더해 줄 물건을 만나 보세요.</p>
           <a class="button" href="#products">상품 구경하기</a>
         </div>
-        <div class="hero-media-space">
-          <img class="hero-image" src="images/shop.png" alt="바람상점의 상품 모음">
+        <div class="hero-media-space" role="group" aria-roledescription="carousel" aria-label="상점과 상품 사진">
+          <a class="hero-media-link" href="#products-title" aria-label="오늘의 작은 발견으로 이동">
+            <img id="hero-image" class="hero-image" src="images/shop.png" alt="바람상점의 상품 모음">
+          </a>
+          <div class="hero-carousel-controls">
+            <button id="hero-carousel-previous" type="button" aria-label="이전 사진"><span aria-hidden="true">‹</span></button>
+            <span id="hero-carousel-status" aria-live="polite">1 / 4</span>
+            <button id="hero-carousel-next" type="button" aria-label="다음 사진"><span aria-hidden="true">›</span></button>
+          </div>
         </div>
       </section>
 
@@ -43,17 +50,15 @@
           <div>
             <h2 id="products-title">오늘의 작은 발견</h2>
           </div>
+          <div class="product-search">
+            <div class="product-search-controls">
+              <input id="search" type="search" autocomplete="off" placeholder="상품명 검색" aria-label="상품명 검색">
+              <button id="reset" type="button">검색 초기화</button>
+            </div>
+          </div>
         </div>
         <div class="product-toolbar">
           <p id="count"></p>
-          <div class="product-toolbar-actions">
-            <div class="product-search">
-              <div class="product-search-controls">
-                <input id="search" type="search" autocomplete="off" placeholder="상품명 검색" aria-label="상품명 검색">
-                <button id="reset" type="button">검색 초기화</button>
-              </div>
-            </div>
-          </div>
         </div>
         <p id="message" role="status"></p>
         <ul id="products" class="products"></ul>
