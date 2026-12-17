@@ -29,6 +29,7 @@ html {
 body {
   min-width: 320px;
   margin: 0;
+  zoom: 1.05;
   background: radial-gradient(
     ellipse at 50% 30%,
     #cfe7ff 0%,
@@ -96,7 +97,11 @@ a {
   min-height: calc(100vh - 74px);
   min-height: calc(100svh - 74px);
   margin: 0 auto;
-  padding: 70px max(6vw, calc((100vw - 1120px) / 2));
+  padding: 140px max(6vw, calc((100vw - 1120px) / 2)) 70px;
+}
+
+.hero-copy {
+  transform: translateY(-52px);
 }
 
 .hero-media-space {
@@ -109,6 +114,7 @@ a {
   aspect-ratio: 16 / 9;
   min-height: 320px;
   background: transparent;
+  transform: translateY(-96px);
 }
 
 .hero-media-space::before {
@@ -153,7 +159,7 @@ a {
   height: 54px;
   padding: 0;
   border: 0;
-  border-radius: 6px;
+  border-radius: 0;
   background: transparent;
   color: #33343a;
   font: inherit;
@@ -257,7 +263,7 @@ a {
   align-items: center;
   min-height: 44px;
   padding: 13px 19px;
-  border-radius: 999px;
+  border-radius: 0;
   background: #000;
   color: #fffdf8;
   font-size: 0.85rem;
@@ -336,7 +342,7 @@ a {
   display: flex;
   gap: 0;
   border: 1px solid rgb(35 53 45 / 20%);
-  border-radius: 999px;
+  border-radius: 0;
 }
 
 .product-search-controls:focus-within {
@@ -511,7 +517,7 @@ a {
   margin-top: 16px;
   padding: 0 19px;
   border: 0;
-  border-radius: 3px;
+  border-radius: 0;
   background: var(--green);
   color: #fffdf8;
   font-family: inherit;
@@ -535,7 +541,7 @@ a {
 
 .product-purchase-row > button {
   margin: 0 0 0 auto;
-  border-radius: 999px;
+  border-radius: 0;
   background: #000;
 }
 
@@ -582,7 +588,7 @@ a {
   min-height: 40px;
   padding: 0 15px;
   border: 0;
-  border-radius: 999px;
+  border-radius: 0;
   font: inherit;
   font-size: 0.82rem;
   cursor: pointer;
@@ -638,7 +644,7 @@ a {
   min-height: 40px;
   padding: 0 16px;
   border: 0;
-  border-radius: 999px;
+  border-radius: 0;
   background: #000;
   color: #fff;
   font: inherit;
@@ -736,7 +742,7 @@ a {
   width: 40px;
   height: 40px;
   border: 0;
-  border-radius: 50%;
+  border-radius: 0;
   background: transparent;
   color: #000;
   font: inherit;
@@ -816,7 +822,7 @@ a {
   height: 44px;
   padding: 0 10px;
   border: 1px solid var(--border-color);
-  border-radius: 10px;
+  border-radius: 0;
   background: #fff;
   color: inherit;
   font: inherit;
@@ -833,7 +839,7 @@ a {
   min-height: 44px;
   padding: 0 15px;
   border: 0;
-  border-radius: 999px;
+  border-radius: 0;
   background: #000;
   color: #fff;
   font-family: inherit;
@@ -857,7 +863,7 @@ a {
   padding: 20px 0 0;
   border-top: 1px solid var(--border-color);
   color: #000;
-  font-weight: 600;
+  font-weight: 400;
   line-height: 1.7;
   line-height: 1.7;
 }
@@ -913,7 +919,7 @@ a {
     gap: 32px;
     min-height: calc(100vh - 74px);
     min-height: calc(100svh - 74px);
-    padding: 55px 22px;
+    padding: 125px 22px 55px;
   }
 
   .hero-media-space {
