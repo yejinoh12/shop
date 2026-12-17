@@ -2,7 +2,6 @@ import { filterProducts } from "./search.js";
 import {
   addItem,
   removeItem,
-  setQuantity,
   summarize,
 } from "./cart.js";
 import { loadCart, saveCart } from "./storage.js";
@@ -47,7 +46,10 @@ function renderCart() {
     quantityInput.value = String(item.quantity);
     quantityLabel.append(quantityInput);
     quantityInput.addEventListener("change", () => {
-      update(() => setQuantity(state.cart, item.productId, Number(quantityInput.value)));
+      update(() => {
+        item.quantity = parseInt(quantityInput.value, 10);
+        return state.cart;
+      });
     });
 
     const removeButton = document.createElement("button");
