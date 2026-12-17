@@ -291,15 +291,18 @@ function renderProducts(products) {
     stars.className = "product-review-stars";
     stars.setAttribute("aria-hidden", "true");
 
-    for (let index = 0; index < 5; index += 1) {
-      const star = document.createElement("span");
-      const fill = reviewStats.starRating - index;
-      star.className = "product-review-star";
-      star.textContent = "★";
-      star.classList.add(
-        fill >= 1 ? "is-full" : fill >= 0.5 ? "is-half" : "is-empty",
-      );
-      stars.append(star);
+    if (reviewStats.averageRating !== null) {
+      for (let index = 0; index < 5; index += 1) {
+        const star = document.createElement("span");
+        const fill = reviewStats.starRating - index;
+        star.className = "product-review-star";
+        star.textContent = "★";
+        star.classList.add(
+          fill >= 1 ? "is-full" : fill >= 0.5 ? "is-half" : "is-empty",
+        );
+        stars.append(star);
+      }
+      reviewSummary.append(stars);
     }
 
     const average = document.createElement("span");
@@ -312,7 +315,7 @@ function renderProducts(products) {
     const reviewCount = document.createElement("span");
     reviewCount.className = "product-review-count";
     reviewCount.textContent = `(${reviewStats.reviewCount})`;
-    reviewSummary.append(stars, average, reviewCount);
+    reviewSummary.append(average, reviewCount);
     const productName =
       typeof product.name === "string" ? product.name : "상품";
     const ratingLabel =
